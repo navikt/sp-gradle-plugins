@@ -1,7 +1,7 @@
 import no.nav.sykepenger.gradleplugins.SykepengerVersions
 
 plugins {
-    id("no.nav.sykepenger.module")
+    id("no.nav.sykepenger.gradle-plugins.module")
     id("org.jetbrains.kotlin.jvm")
 }
 

@@ -1,4 +1,4 @@
-rootProject.name = "sykepenger-gradle-plugins"
+rootProject.name = "sp-gradle-plugins"
 
 // Sett opp repositories basert på om vi kjører i CI eller ikke
 // Jf. https://github.com/navikt/utvikling/blob/3eed71e1b493a6a81762c32f2d30521a1a3ccab4/docs/teknisk/Konsumere%20biblioteker%20fra%20Github%20Package%20Registry.md

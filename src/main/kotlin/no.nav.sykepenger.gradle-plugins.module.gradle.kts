@@ -1,9 +1,12 @@
+import no.nav.sykepenger.gradleplugins.Navnestandard
 import no.nav.sykepenger.gradleplugins.SykepengerVersions
 
 plugins {
     base
     id("org.jlleitschuh.gradle.ktlint")
 }
+
+group = Navnestandard.gruppe(project)
 
 ktlint {
     ignoreFailures.set(true)

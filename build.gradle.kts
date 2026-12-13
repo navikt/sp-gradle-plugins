@@ -13,13 +13,19 @@ plugins {
     `maven-publish`
 }
 
-group = "no.nav.sykepenger"
+group = "no.nav.sykepenger.gradle-plugins"
 
 dependencies {
     implementation("org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0")
     implementation("com.google.cloud.tools:jib-gradle-plugin:3.5.5")
     implementation("com.fasterxml.jackson:jackson-bom:2.23.0") // Jib drar inn en gammel versjon ellers
     implementation("org.jlleitschuh.gradle:ktlint-gradle:14.2.0")
+
+    testImplementation(gradleTestKit())
+    testImplementation(platform("org.junit:junit-bom:6.1.3"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation(kotlin("test"))
 
     constraints {
         implementation("org.apache.commons:commons-lang3:3.22.0")
@@ -31,6 +37,14 @@ dependencies {
 
 kotlin {
     jvmToolchain(25)
+}
+
+tasks.test {
+    useJUnitPlatform()
+    testLogging {
+        events("skipped", "failed")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
 }
 
 // Dependabot ser ikke inn i precompiled script plugins (src/main/kotlin/*.gradle.kts), men holder
@@ -78,7 +92,7 @@ kotlin.sourceSets.named("main") {
 publishing {
     repositories {
         maven {
-            url = uri("https://maven.pkg.github.com/navikt/sykepenger-gradle-plugins")
+            url = uri("https://maven.pkg.github.com/navikt/sp-gradle-plugins")
             credentials {
                 username = "token"
                 password = providers.environmentVariable("GITHUB_TOKEN").orNull

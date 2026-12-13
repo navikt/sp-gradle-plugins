@@ -1,12 +1,13 @@
+import no.nav.sykepenger.gradleplugins.Navnestandard
 import no.nav.sykepenger.gradleplugins.SykepengerDeployableExtension
 
 plugins {
-    id("no.nav.sykepenger.kotlin")
+    id("no.nav.sykepenger.gradle-plugins.kotlin")
     id("com.google.cloud.tools.jib")
 }
 
 val sykepengerDeployable = extensions.create<SykepengerDeployableExtension>("sykepengerDeployable")
-sykepengerDeployable.imageName.convention(rootProject.name)
+sykepengerDeployable.imageName.convention(Navnestandard.artefaktnavn(project))
 
 jib {
     from {
