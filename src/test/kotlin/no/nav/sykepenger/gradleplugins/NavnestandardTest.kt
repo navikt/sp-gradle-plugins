@@ -4,6 +4,7 @@ import org.gradle.testkit.runner.GradleRunner
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import java.io.File
+import kotlin.test.assertContains
 import kotlin.test.assertEquals
 
 class NavnestandardTest {
@@ -75,6 +76,17 @@ class NavnestandardTest {
 
         assertEquals("no.nav.sykepenger.libs:sp-libs-logging", koordinater(sti = "logging"))
         assertEquals("no.nav.sykepenger.libs:sp-libs", koordinater(sti = "sp-libs"))
+    }
+
+    @Test
+    fun `test fixtures publiseres med capability etter artifactId, slik at testFixtures på koordinatene finner dem`() {
+        lagSettings(rootProjectName = "sp-libs-parent", moduler = listOf("postgres"))
+        lagRot()
+        lagPublisering(sti = "postgres", ekstra = """apply(plugin = "java-test-fixtures")""")
+
+        bygg(":postgres:generateMetadataFileForMavenPublication")
+
+        assertContains(capabilities(sti = "postgres"), "no.nav.sykepenger.libs:sp-libs-postgres-test-fixtures")
     }
 
     @Test
@@ -221,5 +233,13 @@ class NavnestandardTest {
         fun verdi(tag: String) =
             checkNotNull(Regex("<$tag>(.*?)</$tag>").find(pom)) { "Fant ikke <$tag> i pom-en:\n$pom" }.groupValues[1]
         return "${verdi("groupId")}:${verdi("artifactId")}"
+    }
+
+    private fun capabilities(sti: String): Set<String> {
+        val metadata = repo.resolve(sti).resolve("build/publications/maven/module.json").readText()
+        return Regex(""""group": "([^"]+)",\s*"name": "([^"]+)"""")
+            .findAll(metadata)
+            .map { "${it.groupValues[1]}:${it.groupValues[2]}" }
+            .toSet()
     }
 }

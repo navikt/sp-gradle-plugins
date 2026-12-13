@@ -30,6 +30,7 @@ Pluginene utleder navnene fra `rootProject.name` etter navnestandarden i [ADR 33
 
 - Gruppen er `no.nav.sykepenger.<navn>`, der `<navn>` er grunnavnet uten `sp-`. `sp-libs-parent` gir `no.nav.sykepenger.libs`.
 - Rotprosjektet og modulen som heter det samme som grunnavnet, får grunnavnet som navn på image og artefakt. Andre moduler får `<grunnavn>-<modul>`, også når de ligger lenger ned i repoet. Modulen `logging` i `sp-libs-parent` publiseres som `no.nav.sykepenger.libs:sp-libs-logging`.
+- Test fixtures fra `java-test-fixtures` får capabilityen `<artifactId>-test-fixtures`, der artifactId er den pluginen har utledet. Gradle bygger ellers capabilityen fra prosjektnavnet, og da finner ikke `testFixtures(...)` på de publiserte koordinatene test fixtures.
 
 Repoene skal ikke sette navnene selv. Setter byggeskriptet til en modul `group` etter `plugins`-blokken, `sykepengerDeployable.imageName` eller `artifactId` på publikasjonen `maven`, vinner verdien fra modulen. `allprojects { group = … }` i rotprosjektet vinner ikke.
 
