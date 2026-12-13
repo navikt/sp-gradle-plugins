@@ -26,7 +26,7 @@ sykepengerDeployable {
 
 ## Navn på gruppe, image og artefakt
 
-Pluginene utleder navnene fra `rootProject.name` etter navnestandarden i [ADR 33](https://github.com/navikt/helse-sas-meta/blob/main/docs/adr/0033-navnestandard-pa-repoer-images-og-applikasjoner.md). Grunnavnet er `rootProject.name` uten `-parent`.
+Pluginene utleder navnene fra `rootProject.name` etter navnestandarden i [ADR 33](https://github.com/navikt/sp-sas-meta/blob/main/docs/adr/0033-navnestandard-pa-repoer-images-og-applikasjoner.md). Grunnavnet er `rootProject.name` uten `-parent`.
 
 - Gruppen er `no.nav.sykepenger.<navn>`, der `<navn>` er grunnavnet uten `sp-`. `sp-libs-parent` gir `no.nav.sykepenger.libs`.
 - Rotprosjektet og modulen som heter det samme som grunnavnet, får grunnavnet som navn på image og artefakt. Andre moduler får `<grunnavn>-<modul>`, også når de ligger lenger ned i repoet. Modulen `logging` i `sp-libs-parent` publiseres som `no.nav.sykepenger.libs:sp-libs-logging`.
