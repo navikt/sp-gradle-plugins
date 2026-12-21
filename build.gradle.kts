@@ -17,8 +17,8 @@ group = "no.nav.sykepenger.gradle-plugins"
 
 dependencies {
     implementation("org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0")
-    implementation("com.google.cloud.tools:jib-gradle-plugin:3.5.5")
-    implementation("com.fasterxml.jackson:jackson-bom:2.23.0") // Jib drar inn en gammel versjon ellers
+    implementation("com.google.cloud.tools:jib-gradle-plugin:3.5.6")
+    implementation("com.fasterxml.jackson:jackson-bom:2.23.1") // Jib drar inn en gammel versjon ellers
     implementation("org.jlleitschuh.gradle:ktlint-gradle:15.0.1")
 
     testImplementation(gradleTestKit())
